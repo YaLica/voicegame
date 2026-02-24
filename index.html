@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифры поют</title>
+    <style>
+        body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f0f0f0; font-family: sans-serif; }
+        .btn { width: 80%; max-width: 300px; padding: 20px; margin: 10px; font-size: 24px; color: white; border: none; border-radius: 15px; cursor: pointer; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-1 { background-color: #ff4d4d; }
+        .btn-2 { background-color: #4CAF50; }
+        .btn-3 { background-color: #2196F3; }
+        #start-hint { background: #333; color: #fff; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div id="start-hint">Нажми сюда один раз, чтобы включить звук! 🔊</div>
+
+    <button class="btn btn-1" onclick="speak('Один')">Цифра 1</button>
+    <button class="btn btn-2" onclick="speak('Два')">Цифра 2</button>
+    <button class="btn btn-3" onclick="speak('Три')">Цифра 3</button>
+
+    <script>
+        function speak(text) {
+            // Убираем подсказку после первого нажатия
+            document.getElementById('start-hint').style.display = 'none';
+            
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'ru-RU';
+            window.speechSynthesis.speak(msg);
+        }
+    </script>
+</body>
+</html>
